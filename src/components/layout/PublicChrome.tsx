@@ -73,7 +73,7 @@ export function PublicChrome({
       </main>
       <Footer />
       {!isExperience && <FloatingNav />}
-      <WhatsAppButton />
+      {!isExperience && <WhatsAppButton />}
       {!isExperience && <WelcomePopup />}
       <CookieBanner />
       {!isExperience && <SalesNotification />}

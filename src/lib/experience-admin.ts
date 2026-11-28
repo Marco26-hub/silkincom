@@ -23,6 +23,10 @@ export const supplierStatuses = {
   confirmed: "Accordo confermato",
   inactive: "Non attivo",
 } as const;
+export const supplierBookingModes = {
+  request: "Manuale · conferma prima del pagamento",
+  calendar: "Manuale · calendario da collegare in futuro",
+} as const;
 export const requestStatuses = {
   new: "Nuova",
   in_progress: "In lavorazione",
@@ -55,6 +59,14 @@ export const supplierInput = z
         ),
     ]),
     status: z.enum(["prospect", "contacted", "confirmed", "inactive"]),
+    booking_mode: z.enum(["request", "calendar"]).optional(),
+    booking_calendar_url: z.union([
+      z.literal(""),
+      z.string().url().max(500).refine((value) => {
+        const url = new URL(value);
+        return url.protocol === "https:" && !url.username && !url.password;
+      }, "Usi un link https:// senza credenziali."),
+    ]).optional(),
     notes: z.string().max(4000),
   })
   .strict();
@@ -188,6 +200,71 @@ export const resourceSchemas = {
 export type Resource = keyof typeof resourceSchemas;
 export type Supplier = z.infer<typeof supplierSchema>;
 export type Service = z.infer<typeof serviceSchema>;
+export function requestedServiceRates(
+  selectionId: string,
+  guests: number | undefined,
+  services: readonly Service[],
+) {
+  const selection = EXPERIENCES.find(
+    (item) => `activity:${item.id}` === selectionId,
+  );
+  if (
+    selection?.rateGuests &&
+    (guests === undefined || guests > selection.rateGuests)
+  ) {
+    console.info(
+      "[experience-pricing] Boat selection needs a passenger-specific quote",
+      selectionId,
+      guests,
+    );
+    return [];
+  }
+  return services.filter(
+    (row) =>
+      row.active &&
+      (row.experience_id === selectionId ||
+        (selection?.rateTitle &&
+          row.experience_id === customExperienceService &&
+          row.title === selection.rateTitle)),
+  );
+}
+const pricingBreakdownSchema = z.object({
+  cost_cents: cents,
+  reference_cents: cents,
+  commercial_markup_cents: cents,
+  fee_cents: cents,
+  rounding_cents: cents,
+  price_cents: cents,
+});
+export function servicePricingBreakdown(service: Service) {
+  const marker = "[SILKINCOM_PRICING]";
+  const position = service.notes.indexOf(marker);
+  if (position < 0) return null;
+  try {
+    const result = pricingBreakdownSchema.parse(
+      JSON.parse(service.notes.slice(position + marker.length)),
+    );
+    if (
+      result.cost_cents !== service.cost_cents ||
+      result.price_cents !== service.price_cents ||
+      result.cost_cents +
+        result.commercial_markup_cents +
+        result.fee_cents +
+        result.rounding_cents !==
+        result.price_cents
+    ) {
+      console.warn(
+        "[experience-pricing] Stored breakdown no longer matches tariff",
+        service.id,
+      );
+      return null;
+    }
+    return result;
+  } catch {
+    console.warn("[experience-pricing] Invalid stored breakdown", service.id);
+    return null;
+  }
+}
 export type AdminTrip = z.infer<typeof adminTripSchema>;
 export type AdminRequest = z.infer<typeof adminRequestSchema>;
 export type AdminQuote = z.infer<typeof adminQuoteSchema>;

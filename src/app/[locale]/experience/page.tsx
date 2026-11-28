@@ -91,6 +91,9 @@ export default async function ExperiencePage({
     notFound();
   }
   const { content, copy, t } = await getExperienceLocale(locale);
+  const listedExperiences = content.EXPERIENCES.filter(
+    (item) => !item.parentTour,
+  );
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -129,14 +132,18 @@ export default async function ExperiencePage({
     mainEntity: {
       "@type": "ItemList",
       name: t("Idee di esperienze da personalizzare"),
-      numberOfItems: content.EXPERIENCES.length,
-      itemListElement: content.EXPERIENCES.map((experience, index) => ({
+      numberOfItems: listedExperiences.length,
+      itemListElement: listedExperiences.map((experience, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {
           "@type": "Thing",
           name: experience.title,
           description: experience.description,
+          url: `${pageUrl(locale)}#experience-${experience.id}`,
+          ...(experience.photo
+            ? { image: new URL(experience.photo, ORIGIN).href }
+            : {}),
         },
       })),
     },

@@ -63,4 +63,15 @@ assert.equal((await db.query(intake,intakeArgs)).rows[0].created,false);checks++
 const link=(await db.query('select t.user_id,t.payload from contacts c join experience_trips t on c.experience_trip_id=t.id where c.experience_request_key=$1',[key])).rows;
 assert.equal(link.length,1);assert.equal(link[0].user_id,null);assert.deepEqual(link[0].payload.ids,['boat:aperitif']);checks++;
 await role('anon');await assert.rejects(db.query(intake,intakeArgs));checks++;
+await db.exec('reset role');
+const supplierId = (await db.query("insert into experience_suppliers(name,lake) values('QA legacy supplier','Como') returning id")).rows[0].id;
+await db.exec(fs.readFileSync('supabase/migrations/062_experience_supplier_booking_mode.sql','utf8'));
+await role('service_role');
+assert.equal((await db.query('select booking_mode from experience_suppliers where id=$1',[supplierId])).rows[0].booking_mode,'request');checks++;
+await db.query("update experience_suppliers set booking_mode='calendar',booking_calendar_url='' where id=$1",[supplierId]);checks++;
+await db.query("update experience_suppliers set booking_calendar_url='https://calendar.example.invalid/booking' where id=$1",[supplierId]);checks++;
+await assert.rejects(db.query("update experience_suppliers set booking_mode='instant' where id=$1",[supplierId]));checks++;
+await assert.rejects(db.query("update experience_suppliers set booking_calendar_url='javascript:alert(1)' where id=$1",[supplierId]));checks++;
+await role('anon');await assert.rejects(db.query('select booking_mode,booking_calendar_url from experience_suppliers'));checks++;
+await role('authenticated',owner);await assert.rejects(db.query('select * from experience_suppliers'));checks++;
 await db.close();console.log(`Experience admin: ${checks} isolated permissions, pricing and concurrency checks passed.`);

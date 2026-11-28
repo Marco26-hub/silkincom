@@ -29,6 +29,7 @@ const humanFields = new Set([
   "detail",
   "duration",
   "format",
+  "boatStyle",
   "audience",
   "subtitle",
   "stops",

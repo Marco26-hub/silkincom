@@ -353,34 +353,34 @@
     {
       "width": 480,
       "src": "/experience/responsive/experience/cards/milano-maggiore-480.webp",
-      "bytes": 43864
+      "bytes": 43468
     },
     {
       "width": 768,
       "src": "/experience/responsive/experience/cards/milano-maggiore-768.webp",
-      "bytes": 97522
+      "bytes": 101760
     },
     {
-      "width": 1100,
-      "src": "/experience/responsive/experience/cards/milano-maggiore-1100.webp",
-      "bytes": 207672
+      "width": 1200,
+      "src": "/experience/responsive/experience/cards/milano-maggiore-1200.webp",
+      "bytes": 221236
     }
   ],
   "/experience/cards/milano.webp": [
     {
       "width": 480,
       "src": "/experience/responsive/experience/cards/milano-480.webp",
-      "bytes": 13118
+      "bytes": 43468
     },
     {
       "width": 768,
       "src": "/experience/responsive/experience/cards/milano-768.webp",
-      "bytes": 28136
+      "bytes": 101760
     },
     {
-      "width": 1100,
-      "src": "/experience/responsive/experience/cards/milano-1100.webp",
-      "bytes": 56620
+      "width": 1200,
+      "src": "/experience/responsive/experience/cards/milano-1200.webp",
+      "bytes": 221236
     }
   ],
   "/experience/cards/outdoor-maggiore.webp": [
@@ -585,6 +585,57 @@
       "width": 869,
       "src": "/experience/responsive/artisans/tessitore-tessitura-como-869.webp",
       "bytes": 54176
+    }
+  ],
+  "/experience/cards/orrido-bellano.webp": [
+    {
+      "width": 480,
+      "src": "/experience/responsive/experience/cards/orrido-bellano-480.webp",
+      "bytes": 33748
+    },
+    {
+      "width": 768,
+      "src": "/experience/responsive/experience/cards/orrido-bellano-768.webp",
+      "bytes": 76390
+    },
+    {
+      "width": 1200,
+      "src": "/experience/responsive/experience/cards/orrido-bellano-1200.webp",
+      "bytes": 158042
+    }
+  ],
+  "/experience/cards/orrido-faggeto.webp": [
+    {
+      "width": 480,
+      "src": "/experience/responsive/experience/cards/orrido-faggeto-480.webp",
+      "bytes": 60700
+    },
+    {
+      "width": 768,
+      "src": "/experience/responsive/experience/cards/orrido-faggeto-768.webp",
+      "bytes": 158362
+    },
+    {
+      "width": 1200,
+      "src": "/experience/responsive/experience/cards/orrido-faggeto-1200.webp",
+      "bytes": 379150
+    }
+  ],
+  "/experience/cards/orrido-nesso.webp": [
+    {
+      "width": 480,
+      "src": "/experience/responsive/experience/cards/orrido-nesso-480.webp",
+      "bytes": 29658
+    },
+    {
+      "width": 768,
+      "src": "/experience/responsive/experience/cards/orrido-nesso-768.webp",
+      "bytes": 67200
+    },
+    {
+      "width": 1200,
+      "src": "/experience/responsive/experience/cards/orrido-nesso-1200.webp",
+      "bytes": 136546
     }
   ]
 }

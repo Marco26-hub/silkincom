@@ -1,4 +1,5 @@
 "use client";
+import { ReadyBoatTours } from "./ReadyBoatTours";
 import { ExperienceImage } from "./ExperienceImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -60,8 +61,16 @@ const SHARED_IMAGE_IDS = new Set([
   "jungle-park",
   "milano",
 ]);
+const LOCATION_PHOTO_IDS = new Set([
+  "milano",
+  "orrido-bellano",
+  "orrido-faggeto",
+  "orrido-nesso",
+]);
 function cardImage(id: string, lake: "como" | "maggiore") {
-  if (id.startsWith("orrido-")) return `/experience/cards/outdoor${lake === "maggiore" ? "-maggiore" : ""}.webp`;
+  if (LOCATION_PHOTO_IDS.has(id)) return `/experience/cards/${id}.webp`;
+  if (id.startsWith("orrido-"))
+    return `/experience/cards/outdoor${lake === "maggiore" ? "-maggiore" : ""}.webp`;
   if (id === "jet-ski") return "/experience/cards/jet-ski-user.webp";
   if (id === "golf") return "/experience/cards/golf-inland.webp";
   if (id === "silk") return "/artisans/tessitore-tessitura-como.webp";
@@ -234,7 +243,6 @@ export function LakeExperience({
     }
   }, [lake]);
   const [activeStep, setActiveStep] = useState(1);
-  const boatChoicesRef = useRef<HTMLDetailsElement>(null);
   const trackedSteps = useRef(
     new Set<Parameters<typeof trackExperienceStep>[0]>(),
   );
@@ -242,19 +250,11 @@ export function LakeExperience({
     (value) => !LOGISTICS.some((service) => service.title === value),
   );
   const boatTitle = EXPERIENCES.find((item) => item.id === "boat")!.title;
+  const aperitif = BOAT_PACKAGES.find((item) => item.id === "aperitif")!;
+  const aperitifSelected = interests.includes(`Barca · ${aperitif.title}`);
   const boatSelected = interests.some(
     (value) => value === boatTitle || value.startsWith("Barca · "),
   );
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 701px)");
-    const update = () => {
-      if (boatChoicesRef.current)
-        boatChoicesRef.current.open = desktop.matches || boatSelected;
-    };
-    update();
-    desktop.addEventListener("change", update);
-    return () => desktop.removeEventListener("change", update);
-  }, [boatSelected]);
   useEffect(() => {
     const update = () => {
       const anchors = ["stay-details", "esperienze", "travel-details"];
@@ -325,6 +325,8 @@ export function LakeExperience({
   const visibleExperiences = EXPERIENCES.filter(
     (item) =>
       item.id !== "boat" &&
+      !item.readyTour &&
+      !item.parentTour &&
       item.lakes.includes(experienceLake) &&
       (category === "selection" || item.category === category),
   );
@@ -608,6 +610,7 @@ export function LakeExperience({
   function renderExperience(item: (typeof EXPERIENCES)[number]) {
     const Icon = ICONS[item.icon];
     const selected = isInterestSelected(item.title);
+    const realPhoto = item.id === "jet-ski" || LOCATION_PHOTO_IDS.has(item.id);
     const chosenBoat = BOAT_PACKAGES.find((option) =>
       interests.includes(`Barca · ${option.title}`),
     );
@@ -640,8 +643,16 @@ export function LakeExperience({
             }
             className={styles.cardPhoto}
           />
-          <figcaption className={item.id === "jet-ski" ? styles.imageDisclaimer : `${styles.imageDisclaimer} ${styles.aiImageDisclaimer}`}>
-            {item.id === "jet-ski" ? t("Foto reale") : t("Immagine illustrativa generata con AI")}
+          <figcaption
+            className={
+              realPhoto
+                ? styles.imageDisclaimer
+                : `${styles.imageDisclaimer} ${styles.aiImageDisclaimer}`
+            }
+          >
+            {realPhoto
+              ? t("Foto reale")
+              : t("Immagine illustrativa generata con AI")}
           </figcaption>
         </figure>
         <div className={styles.cardTop}>
@@ -733,13 +744,8 @@ export function LakeExperience({
           <span className="sr-only">: {item.title}</span>
         </label>
         {item.id === "boat" && (
-          <details className={styles.boatOptions} ref={boatChoicesRef}>
-            <summary>
-              <span>
-                {chosenBoat?.title || t("Scopra le formule in barca")}
-              </span>
-              <ChevronDown size={17} aria-hidden="true" />
-            </summary>
+          <div className={styles.boatOptions}>
+            <h4>{t("La sua formula in barca")}</h4>
             <div className={styles.boatChoices}>
               <fieldset className={styles.boatChooser}>
                 <legend className="sr-only">
@@ -790,8 +796,8 @@ export function LakeExperience({
               {chosenBoat && (
                 <>
                   <p>{chosenBoat.format}</p>
-                  <details className={styles.boatChoiceDetail}>
-                    <summary>{t("Dettagli della formula")}</summary>
+                  <section className={styles.boatChoiceDetail} aria-labelledby="boat-formula-details">
+                    <h5 id="boat-formula-details">{t("Dettagli della formula")}</h5>
                     <p>{chosenBoat.description}</p>
                     <ul>
                       {chosenBoat.features.map((feature) => (
@@ -810,7 +816,7 @@ export function LakeExperience({
                         )}
                       </a>
                     )}
-                  </details>
+                  </section>
                 </>
               )}
               <p>
@@ -819,7 +825,7 @@ export function LakeExperience({
                 )}
               </p>
             </div>
-          </details>
+          </div>
         )}
       </article>
     );
@@ -1260,6 +1266,74 @@ export function LakeExperience({
                 </div>
               </section>
             )}
+            {experienceLake === "como" && (
+              <ReadyBoatTours
+                tours={EXPERIENCES.filter((item) => item.readyTour)}
+                variants={EXPERIENCES.filter((item) => item.parentTour)}
+                t={t}
+                selected={isInterestSelected}
+                toggle={(title, parentId) => {
+                  const group = EXPERIENCES.filter(
+                    (item) =>
+                      item.id === parentId || item.parentTour === parentId,
+                  ).map((item) => item.title);
+                  setInterests((current) =>
+                    current.includes(title)
+                      ? current.filter((value) => !group.includes(value))
+                      : [
+                          ...current.filter((value) => !group.includes(value)),
+                          title,
+                        ],
+                  );
+                  setBrief(null);
+                  setError("");
+                  setStatus("idle");
+                }}
+              />
+            )}
+            {experienceLake === "como" && (
+              <section
+                id="experience-aperitif"
+                className={styles.aperitifFeature}
+                aria-labelledby="aperitif-title"
+              >
+                <figure>
+                  {/* Real, authorized operator photograph. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/experience/boats/aperitivo-tagliere.webp"
+                    alt={t("Aperitivo a bordo con taglieri e assaggi")}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                  />
+                  <figcaption>{t("Foto reale")}</figcaption>
+                </figure>
+                <div className={styles.aperitifBody}>
+                  <p className={styles.eyebrow}>SILKinCOM / APERITIVO</p>
+                  <h3 id="aperitif-title">{aperitif.title}</h3>
+                  <p>{aperitif.description}</p>
+                  <button
+                    type="button"
+                    className={styles.darkButton}
+                    aria-pressed={aperitifSelected}
+                    onClick={() =>
+                      aperitifSelected
+                        ? toggleInterest(`Barca · ${aperitif.title}`)
+                        : chooseBoatPackage(aperitif)
+                    }
+                  >
+                    {aperitifSelected
+                      ? t("Rimuovi questa Experience")
+                      : t("Scegli questa Experience")}
+                    {aperitifSelected ? <Check size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
+                  </button>
+                  <p className={styles.aperitifNote}>
+                    {t("Esempio di aperitivo a bordo. Menu, bevande ed esigenze alimentari vengono concordati nella proposta.")}
+                  </p>
+                </div>
+              </section>
+            )}
             <div className={styles.activitiesLayout}>
               <aside
                 className={styles.boatAside}
@@ -1338,7 +1412,12 @@ export function LakeExperience({
                 )}
                 <div id="experience-results" className={styles.experienceGrid}>
                   {orderedExperiences
-                    .filter((item) => item.id !== "boat")
+                    .filter(
+                      (item) =>
+                        item.id !== "boat" &&
+                        !item.readyTour &&
+                        !item.parentTour,
+                    )
                     .map(renderExperience)}
                 </div>
                 {category === "selection" && filteredExperiences.length > 6 && (

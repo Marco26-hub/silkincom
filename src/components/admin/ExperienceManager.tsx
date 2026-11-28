@@ -33,8 +33,11 @@ import {
 import {
   resourceSchemas,
   experienceLabels,
+  servicePricingBreakdown,
+  requestedServiceRates,
   internalLakes,
   supplierStatuses,
+  supplierBookingModes,
   requestStatuses,
   supplierInput,
   serviceInput,
@@ -794,6 +797,12 @@ export function ExperienceManager() {
                       <p className="text-sm">
                         {s.lake} · {supplierStatuses[s.status]}
                       </p>
+                      <p className="rounded border border-[#b7cbd5] bg-[#edf4f7] p-3 text-sm">
+                        {supplierBookingModes[s.booking_mode ?? "request"]}
+                        {s.booking_mode === "calendar" && (
+                          <span className="mt-1 block font-medium">Collegamento futuro richiesto. Oggi confermi manualmente la disponibilità prima del pagamento.</span>
+                        )}
+                      </p>
                       <p className="break-words text-sm">
                         {[s.contact_name, s.email, s.phone]
                           .filter(Boolean)
@@ -806,6 +815,7 @@ export function ExperienceManager() {
                   );
                 }
                 const s = resourceSchemas.services.parse(value);
+                const pricing = servicePricingBreakdown(s);
                 const margin =
                   s.cost_cents !== null && s.price_cents !== null
                     ? s.price_cents - s.cost_cents
@@ -839,6 +849,18 @@ export function ExperienceManager() {
                         <dd className="mt-1 font-medium">{money(margin)}</dd>
                       </div>
                     </dl>
+                    {pricing && (
+                      <details className="border-t border-pearl-grey pt-3 text-sm">
+                        <summary className="cursor-pointer font-medium">Come si forma il prezzo · 10% + 8%</summary>
+                        <dl className="mt-3 grid grid-cols-2 gap-2">
+                          <dt>Ricarico commerciale 10% sul costo</dt><dd>{money(pricing.commercial_markup_cents)}</dd>
+                          <dt>Gestione SILKinCOM 8% sul costo</dt><dd>{money(pricing.fee_cents)}</dd>
+                          <dt>Arrotondamento ai 5 € superiori</dt><dd>{money(pricing.rounding_cents)}</dd>
+                          <dt>Rivendita suggerita dal documento (confronto)</dt><dd>{money(pricing.reference_cents)}</dd>
+                        </dl>
+                        <p className="mt-3 text-xs">Le percentuali si calcolano entrambe sul costo a noi. Il prezzo di riferimento del documento non viene sommato. Il margine lordo comprende ricarico, gestione e arrotondamento; spese e imposte non sono sottratte.</p>
+                      </details>
+                    )}
                     <p className="text-sm">
                       {s.active ? "Voce attiva" : "Voce non attiva"}
                     </p>
@@ -2142,6 +2164,8 @@ function InternalEditor({
             phone: value("phone"),
             website: value("website"),
             status: value("status"),
+            booking_mode: value("booking_mode"),
+            booking_calendar_url: value("booking_calendar_url"),
             notes: value("notes"),
           }
         : {
@@ -2340,6 +2364,26 @@ function InternalEditor({
                   </option>
                 ))}
               </select>
+            </Field>
+            <Field label="Gestione delle prenotazioni">
+              <select name="booking_mode" defaultValue={supplier?.booking_mode ?? "request"} className={cls}>
+                {Object.entries(supplierBookingModes).map(([id, label]) => (
+                  <option key={id} value={id}>{label}</option>
+                ))}
+              </select>
+              <span className="mt-2 block text-sm leading-relaxed text-gray-700">
+                Al momento la gestione è manuale: verifichi la disponibilità con il fornitore, poi invii il preventivo
+                e il cliente paga l’acconto del 50%. La seconda opzione segnala soltanto che desideri collegare un calendario in futuro.
+              </span>
+            </Field>
+            <Field label="Link al calendario del fornitore (quando disponibile)">
+              <input name="booking_calendar_url" type="url" maxLength={500}
+                placeholder="https://…" defaultValue={supplier?.booking_calendar_url ?? ""} className={cls} />
+              <span className="mt-2 block rounded border border-amber-300 bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+                Il link serve a preparare il collegamento. Non attiva il pagamento immediato: prima occorre verificare disponibilità,
+                blocco dello slot e conferma della prenotazione con la piattaforma del fornitore.
+                Fino al collaudo resta attiva la conferma prima del pagamento.
+              </span>
             </Field>
             <Field label="Email">
               <input
@@ -2690,7 +2734,7 @@ function QuoteEditor({
           : trip.payload.lake === "Lago Maggiore" ? "Maggiore" : null;
         const normalizeStop = (value: string) => value.trim().toLocaleLowerCase("it").replace(/[\s,]+/g, " ");
         const activities = supplierRequestServices(trip.payload.ids).map(({ id, title }) => ({
-          title, rates: catalogue.filter((row) => row.experience_id === id),
+          title, rates: requestedServiceRates(id, trip.payload.details?.guests, catalogue),
         }));
         const stops = new Map((trip.payload.details?.stops ?? [])
           .filter((stop) => stop.trim())

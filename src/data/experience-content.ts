@@ -51,17 +51,664 @@ type Experience = {
   format: string;
   icon: string;
   featured?: boolean;
+  readyTour?: boolean;
+  photo?: string;
+  parentTour?: string;
+  boatName?: string;
+  boatStyle?: string;
+  rateTitle?: string;
+  rateGuests?: number;
 };
 export const EXPERIENCES: readonly Experience[] = [
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-full-day-finisterre",
+    title: "Un giorno privato tra ville e borghi · Finisterre",
+    summary:
+      "Una giornata sul Lario, con tempo per i borghi, le ville e un pranzo vista lago da organizzare insieme.",
+    description:
+      "Argegno → Lenno e Villa del Balbianello → Villa La Cassinella e Villa Balbiano → Bellagio → Varenna → Menaggio → rientro.",
+    detail:
+      "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
+    duration: "8 ore",
+    readyTour: false,
+    photo: "/experience/boats/finisterre.webp",
+    parentTour: "ready-full-day",
+    boatName: "Finisterre",
+    boatStyle: "Comfort",
+    rateTitle: "Finisterre · fino a 6 ospiti · 8 ore",
+    rateGuests: 6,
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-full-day-tornado",
+    title: "Un giorno privato tra ville e borghi · Tornado",
+    summary:
+      "Una giornata sul Lario, con tempo per i borghi, le ville e un pranzo vista lago da organizzare insieme.",
+    description:
+      "Argegno → Lenno e Villa del Balbianello → Villa La Cassinella e Villa Balbiano → Bellagio → Varenna → Menaggio → rientro.",
+    detail:
+      "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
+    duration: "8 ore",
+    readyTour: false,
+    photo: "/experience/boats/tornado.webp",
+    parentTour: "ready-full-day",
+    boatName: "Tornado",
+    boatStyle: "Sport",
+    rateTitle: "Tornado · fino a 6 ospiti · 8 ore",
+    rateGuests: 6,
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-full-day-first-one",
+    title: "Un giorno privato tra ville e borghi · First One",
+    summary:
+      "Una giornata sul Lario, con tempo per i borghi, le ville e un pranzo vista lago da organizzare insieme.",
+    description:
+      "Argegno → Lenno e Villa del Balbianello → Villa La Cassinella e Villa Balbiano → Bellagio → Varenna → Menaggio → rientro.",
+    detail:
+      "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
+    duration: "8 ore",
+    readyTour: false,
+    photo: "/experience/boats/first-one.webp",
+    parentTour: "ready-full-day",
+    boatName: "First One",
+    boatStyle: "Signature",
+    rateTitle: "First One · fino a 6 ospiti · 8 ore",
+    rateGuests: 6,
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-dinner-finisterre",
+    title: "La sera sul lago, con arrivo in barca · Finisterre",
+    summary:
+      "Una navigazione privata e una cena al ristorante sul lago: una serata da comporre intorno ai suoi desideri.",
+    description:
+      "Argegno → Navigazione panoramica → Ristorante da concordare → Tempo dedicato alla cena → Rientro in barca.",
+    detail:
+      "Quattro ore indicative per la serata, da confermare con imbarco, orari e ristorante. Menu, bevande, conto del ristorante, disponibilità del tavolo ed eventuali supplementi serali vengono precisati nel preventivo; la cena non è automaticamente compresa nella tariffa della barca.",
+    duration: "4 ore",
+    readyTour: false,
+    photo: "/experience/boats/finisterre.webp",
+    parentTour: "ready-dinner",
+    boatName: "Finisterre",
+    boatStyle: "Comfort",
+    rateTitle: "Magic Dinner Tour · Finisterre",
+    rateGuests: 6,
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-dinner-tornado",
+    title: "La sera sul lago, con arrivo in barca · Tornado",
+    summary:
+      "Una navigazione privata e una cena al ristorante sul lago: una serata da comporre intorno ai suoi desideri.",
+    description:
+      "Argegno → Navigazione panoramica → Ristorante da concordare → Tempo dedicato alla cena → Rientro in barca.",
+    detail:
+      "Quattro ore indicative per la serata, da confermare con imbarco, orari e ristorante. Menu, bevande, conto del ristorante, disponibilità del tavolo ed eventuali supplementi serali vengono precisati nel preventivo; la cena non è automaticamente compresa nella tariffa della barca.",
+    duration: "4 ore",
+    readyTour: false,
+    photo: "/experience/boats/tornado.webp",
+    parentTour: "ready-dinner",
+    boatName: "Tornado",
+    boatStyle: "Sport",
+    rateTitle: "Magic Dinner Tour · Tornado",
+    rateGuests: 6,
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-dinner-first-one",
+    title: "La sera sul lago, con arrivo in barca · First One",
+    summary:
+      "Una navigazione privata e una cena al ristorante sul lago: una serata da comporre intorno ai suoi desideri.",
+    description:
+      "Argegno → Navigazione panoramica → Ristorante da concordare → Tempo dedicato alla cena → Rientro in barca.",
+    detail:
+      "Quattro ore indicative per la serata, da confermare con imbarco, orari e ristorante. Menu, bevande, conto del ristorante, disponibilità del tavolo ed eventuali supplementi serali vengono precisati nel preventivo; la cena non è automaticamente compresa nella tariffa della barca.",
+    duration: "4 ore",
+    readyTour: false,
+    photo: "/experience/boats/first-one.webp",
+    parentTour: "ready-dinner",
+    boatName: "First One",
+    boatStyle: "Signature",
+    rateTitle: "Magic Dinner Tour · First One",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-central-venetian",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le perle del centro lago · Victory / Agata",
+    location: "Lago di Como",
+    summary:
+      "Varenna, Bellagio, Tremezzo e Menaggio: il primo incontro con il Lario, dalla barca.",
+    description:
+      "Bellano → Varenna → Bellagio → Tremezzo → Menaggio → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "1 ora",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/victory.webp",
+    parentTour: "ready-central",
+    boatName: "Victory / Agata",
+    boatStyle: "Veneziana",
+    rateTitle: "Victory / Agata · 1–7 ospiti · 1 ora",
+    rateGuests: 7,
+  },
+  {
+    id: "ready-central-little-angel",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le perle del centro lago · Little Angel",
+    location: "Lago di Como",
+    summary:
+      "Varenna, Bellagio, Tremezzo e Menaggio: il primo incontro con il Lario, dalla barca.",
+    description:
+      "Bellano → Varenna → Bellagio → Tremezzo → Menaggio → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "1 ora",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/little-angel-aerial.webp",
+    parentTour: "ready-central",
+    boatName: "Little Angel",
+    boatStyle: "Classica",
+    rateTitle: "Little Angel · fino a 6 ospiti · 1 ora",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-villas-venetian",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua · Victory / Agata",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/victory.webp",
+    parentTour: "ready-villas",
+    boatName: "Victory / Agata",
+    boatStyle: "Veneziana",
+    rateTitle: "Victory / Agata · 1–7 ospiti · 2 ore",
+    rateGuests: 7,
+  },
+  {
+    id: "ready-villas-little-angel",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua · Little Angel",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/little-angel-aerial.webp",
+    parentTour: "ready-villas",
+    boatName: "Little Angel",
+    boatStyle: "Classica",
+    rateTitle: "Little Angel · fino a 6 ospiti · 2 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-villas-finisterre",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua · Finisterre",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/finisterre.webp",
+    parentTour: "ready-villas",
+    boatName: "Finisterre",
+    boatStyle: "Comfort",
+    rateTitle: "Finisterre · fino a 6 ospiti · 2 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-villas-tornado",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua · Tornado",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/tornado.webp",
+    parentTour: "ready-villas",
+    boatName: "Tornado",
+    boatStyle: "Sport",
+    rateTitle: "Tornado · fino a 6 ospiti · 2 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-villas-first-one",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua · First One",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/first-one.webp",
+    parentTour: "ready-villas",
+    boatName: "First One",
+    boatStyle: "Signature",
+    rateTitle: "First One · fino a 6 ospiti · 2 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-residences-venetian",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua · Victory / Agata",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/victory.webp",
+    parentTour: "ready-residences",
+    boatName: "Victory / Agata",
+    boatStyle: "Veneziana",
+    rateTitle: "Victory / Agata · 1–7 ospiti · 3 ore",
+    rateGuests: 7,
+  },
+  {
+    id: "ready-residences-little-angel",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua · Little Angel",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/little-angel-aerial.webp",
+    parentTour: "ready-residences",
+    boatName: "Little Angel",
+    boatStyle: "Classica",
+    rateTitle: "Little Angel · fino a 6 ospiti · 3 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-residences-finisterre",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua · Finisterre",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/finisterre.webp",
+    parentTour: "ready-residences",
+    boatName: "Finisterre",
+    boatStyle: "Comfort",
+    rateTitle: "Finisterre · fino a 6 ospiti · 3 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-residences-tornado",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua · Tornado",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/tornado.webp",
+    parentTour: "ready-residences",
+    boatName: "Tornado",
+    boatStyle: "Sport",
+    rateTitle: "Tornado · fino a 6 ospiti · 3 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-residences-first-one",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua · First One",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/first-one.webp",
+    parentTour: "ready-residences",
+    boatName: "First One",
+    boatStyle: "Signature",
+    rateTitle: "First One · fino a 6 ospiti · 3 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-grand-venetian",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como · Victory / Agata",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/victory.webp",
+    parentTour: "ready-grand",
+    boatName: "Victory / Agata",
+    boatStyle: "Veneziana",
+    rateTitle: "Victory / Agata · 1–7 ospiti · 4 ore",
+    rateGuests: 7,
+  },
+  {
+    id: "ready-grand-little-angel",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como · Little Angel",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/little-angel-aerial.webp",
+    parentTour: "ready-grand",
+    boatName: "Little Angel",
+    boatStyle: "Classica",
+    rateTitle: "Little Angel · fino a 6 ospiti · 4 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-grand-finisterre",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como · Finisterre",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/finisterre.webp",
+    parentTour: "ready-grand",
+    boatName: "Finisterre",
+    boatStyle: "Comfort",
+    rateTitle: "Finisterre · fino a 6 ospiti · 4 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-grand-tornado",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como · Tornado",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/tornado.webp",
+    parentTour: "ready-grand",
+    boatName: "Tornado",
+    boatStyle: "Sport",
+    rateTitle: "Tornado · fino a 6 ospiti · 4 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-grand-first-one",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como · First One",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: false,
+    photo: "/experience/boats/first-one.webp",
+    parentTour: "ready-grand",
+    boatName: "First One",
+    boatStyle: "Signature",
+    rateTitle: "First One · fino a 6 ospiti · 4 ore",
+    rateGuests: 6,
+  },
+  {
+    id: "ready-central",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le perle del centro lago",
+    location: "Lago di Como",
+    summary:
+      "Varenna, Bellagio, Tremezzo e Menaggio: il primo incontro con il Lario, dalla barca.",
+    description:
+      "Bellano → Varenna → Bellagio → Tremezzo → Menaggio → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "1 ora",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: true,
+    photo: "/experience/boats/victory.webp",
+  },
+  {
+    id: "ready-villas",
+    lakes: ["como"],
+    category: "lake",
+    title: "Le ville del Lario dall’acqua",
+    location: "Lago di Como",
+    summary:
+      "Giardini e dimore storiche si rivelano durante una navigazione privata nel centro lago.",
+    description:
+      "Villa Monastero → Villa Melzi → Villa del Balbianello → Villa La Cassinella → Villa Carlotta.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "2 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: true,
+    photo: "/experience/boats/little-angel-aerial.webp",
+  },
+  {
+    id: "ready-residences",
+    lakes: ["como"],
+    category: "lake",
+    title: "Laglio e Villa Oleandra dall’acqua",
+    location: "Lago di Como",
+    summary:
+      "Una navigazione verso Laglio, tra residenze celebri e piccoli paesi della sponda occidentale.",
+    description:
+      "Centro lago → Tremezzo → Lenno → Laglio e Villa Oleandra → rientro.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "3 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: true,
+    photo: "/experience/boats/first-one.webp",
+  },
+  {
+    id: "ready-grand",
+    lakes: ["como"],
+    category: "lake",
+    title: "Il grande itinerario del Lago di Como",
+    location: "Lago di Como",
+    summary:
+      "Ville, borghi e l’Orrido di Nesso: una prospettiva più ampia sul paesaggio del Lario.",
+    description:
+      "Bellano → Menaggio → Tremezzo → Isola Comacina → Cernobbio → Como → Blevio → Torno → Faggeto Lario → Nesso → Bellagio → Varenna → Bellano.",
+    detail:
+      "Itinerario panoramico di riferimento: ville ammirate dall’acqua. Visite a terra, ingressi, aperitivo e soste sono da concordare. Durata e percorso dipendono dall’imbarco e dalle condizioni di navigazione.",
+    duration: "4 ore",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    readyTour: true,
+    photo: "/experience/boats/tornado.webp",
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-full-day",
+    title: "Un giorno privato tra ville e borghi",
+    summary:
+      "Una giornata sul Lario, con tempo per i borghi, le ville e un pranzo vista lago da organizzare insieme.",
+    description:
+      "Argegno → Lenno e Villa del Balbianello → Villa La Cassinella e Villa Balbiano → Bellagio → Varenna → Menaggio → rientro.",
+    detail:
+      "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
+    duration: "8 ore",
+    readyTour: true,
+    photo: "/experience/boats/first-one.webp",
+  },
+  {
+    lakes: ["como"],
+    category: "lake",
+    location: "Lago di Como",
+    format: "Barca privata con capitano",
+    icon: "ship",
+    id: "ready-dinner",
+    title: "La sera sul lago, con arrivo in barca",
+    summary:
+      "Una navigazione privata e una cena al ristorante sul lago: una serata da comporre intorno ai suoi desideri.",
+    description:
+      "Argegno → Navigazione panoramica → Ristorante da concordare → Tempo dedicato alla cena → Rientro in barca.",
+    detail:
+      "Quattro ore indicative per la serata, da confermare con imbarco, orari e ristorante. Menu, bevande, conto del ristorante, disponibilità del tavolo ed eventuali supplementi serali vengono precisati nel preventivo; la cena non è automaticamente compresa nella tariffa della barca.",
+    duration: "4 ore",
+    readyTour: true,
+    photo: "/experience/boats/finisterre.webp",
+  },
   {
     id: "orrido-bellano",
     lakes: ["como"],
     category: "lake",
     title: "Orrido di Bellano",
     location: "Bellano · Lago di Como",
-    summary: "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
-    description: "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
-    detail: "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
+    summary:
+      "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
+    description:
+      "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
+    detail:
+      "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
     duration: "2–3 ore",
     format: "Itinerario con guida",
     icon: "mountain",
@@ -72,9 +719,12 @@ export const EXPERIENCES: readonly Experience[] = [
     category: "lake",
     title: "Orrido di Faggeto",
     location: "Faggeto Lario · Lago di Como",
-    summary: "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
-    description: "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
-    detail: "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
+    summary:
+      "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
+    description:
+      "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
+    detail:
+      "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
     duration: "2–3 ore",
     format: "Itinerario con guida",
     icon: "mountain",
@@ -85,9 +735,12 @@ export const EXPERIENCES: readonly Experience[] = [
     category: "lake",
     title: "Orrido di Nesso",
     location: "Nesso · Lago di Como",
-    summary: "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
-    description: "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
-    detail: "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
+    summary:
+      "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
+    description:
+      "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
+    detail:
+      "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
     duration: "2–3 ore",
     format: "Itinerario con guida",
     icon: "mountain",
@@ -98,9 +751,12 @@ export const EXPERIENCES: readonly Experience[] = [
     category: "lake",
     title: "Orrido di Sant’Anna",
     location: "Cannobio · Lago Maggiore",
-    summary: "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
-    description: "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
-    detail: "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
+    summary:
+      "Scopra un suggestivo orrido e il suo territorio, con un itinerario da personalizzare.",
+    description:
+      "Acqua, roccia e paesaggi del lago: una proposta da costruire attorno all’orrido e ai luoghi vicini, secondo i suoi interessi.",
+    detail:
+      "Percorso, accompagnamento, eventuali ingressi e trasferimenti sono da concordare. Accessibilità, condizioni meteo e aperture devono essere verificati prima della visita.",
     duration: "2–3 ore",
     format: "Itinerario con guida",
     icon: "mountain",
@@ -115,7 +771,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Lago di Como · Lago Maggiore",
     icon: "ship",
     featured: true,
-    summary: "Scopra ville e borghi dall’acqua. Scelga la libertà di guidare o il piacere di affidarsi a un capitano.",
+    summary:
+      "Scopra ville e borghi dall’acqua. Scelga la libertà di guidare o il piacere di affidarsi a un capitano.",
     description:
       "Il lago da una prospettiva speciale: ville affacciate sull’acqua, piccoli approdi e borghi da scoprire. Un’uscita in autonomia, con capitano o con aperitivo a bordo, seguendo il ritmo del suo soggiorno.",
     detail:
@@ -131,7 +788,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Tremezzina · Bellagio · Varenna",
     icon: "landmark",
     featured: true,
-    summary: "Passeggi tra giardini affacciati sul Lario e dimore storiche, accompagnato da una guida.",
+    summary:
+      "Passeggi tra giardini affacciati sul Lario e dimore storiche, accompagnato da una guida.",
     description:
       "Giardini sul lago, sale ricche di storia e scorci da ricordare. Una visita accompagnata a Villa del Balbianello, Villa Carlotta, Villa Melzi o Villa Monastero, scegliendo le tappe più adatte al suo viaggio.",
     detail:
@@ -147,7 +805,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Como · Brunate",
     icon: "mountain",
     featured: true,
-    summary: "Visiti il centro di Como e salga in funicolare verso Brunate, per ammirare il lago dall’alto.",
+    summary:
+      "Visiti il centro di Como e salga in funicolare verso Brunate, per ammirare il lago dall’alto.",
     description:
       "Dalle piazze di Como al panorama di Brunate: una visita in città e, quando il servizio è attivo, la salita in funicolare. In cima, il tempo per una passeggiata e una sosta con vista.",
     detail:
@@ -162,7 +821,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Borghi e passeggiate sul lago",
     location: "Località da scegliere sul lago del soggiorno",
     icon: "compass",
-    summary: "Si lasci guidare tra vicoli, botteghe e lungolago, con soste nei borghi del lago scelto.",
+    summary:
+      "Si lasci guidare tra vicoli, botteghe e lungolago, con soste nei borghi del lago scelto.",
     description:
       "Vicoli, botteghe e passeggiate sull’acqua. Bellagio o Varenna sul Lago di Como, Stresa e i borghi del Verbano sul Maggiore: una visita accompagnata, con il tempo per fermarsi e assaporare ogni luogo.",
     detail:
@@ -194,7 +854,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Gin & Wine Experience",
     location: "Cantine e distillerie da scegliere con i produttori",
     icon: "wine",
-    summary: "Incontri produttori e scopra vini, gin e botaniche attraverso degustazioni guidate da concordare.",
+    summary:
+      "Incontri produttori e scopra vini, gin e botaniche attraverso degustazioni guidate da concordare.",
     description:
       "Un calice di vino, i profumi di un gin, le botaniche raccontate da chi le sceglie. Degustazioni guidate e incontri con i produttori, per scoprire nuovi sapori e abbinarli a una sosta gourmet.",
     detail:
@@ -209,7 +870,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Lezioni di cucina italiana",
     location: "Sede e professionista da concordare",
     icon: "chef",
-    summary: "Prepari una ricetta italiana con un cuoco e condivida a tavola il piacere di degustarla.",
+    summary:
+      "Prepari una ricetta italiana con un cuoco e condivida a tavola il piacere di degustarla.",
     description:
       "Le mani in pasta, una ricetta italiana e i consigli di un cuoco. Un’esperienza da vivere in coppia, in famiglia o con gli amici, con il piacere di assaggiare ciò che si è preparato.",
     detail:
@@ -242,7 +904,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Menaggio · circolo da confermare",
     icon: "flag",
     featured: true,
-    summary: "Dedichi una mezza giornata al golf, con una partita o una lezione in un circolo del territorio comasco.",
+    summary:
+      "Dedichi una mezza giornata al golf, con una partita o una lezione in un circolo del territorio comasco.",
     description:
       "Una partita immersa nel paesaggio del Lario, oppure una lezione con un maestro. Valutiamo il circolo e i servizi adatti al suo livello, con il tempo per il gioco e per una cena sul lago.",
     detail:
@@ -257,7 +920,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Passeggiate guidate ed e-bike",
     location: "Percorsi sul lago scelto",
     icon: "bike",
-    summary: "Esplori sentieri e borghi a piedi o in e-bike, con un percorso scelto per il suo ritmo.",
+    summary:
+      "Esplori sentieri e borghi a piedi o in e-bike, con un percorso scelto per il suo ritmo.",
     description:
       "Una passeggiata con vista o un percorso in e-bike tra natura e borghi, accompagnati da personale competente. Durata, dislivello e ritmo vengono scelti in base alla preparazione degli ospiti.",
     detail:
@@ -272,7 +936,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Kayak, SUP e vela",
     location: "Località e centro nautico da concordare",
     icon: "waves",
-    summary: "Scelga tra kayak, SUP o vela e viva il lago con una lezione o un’uscita organizzata.",
+    summary:
+      "Scelga tra kayak, SUP o vela e viva il lago con una lezione o un’uscita organizzata.",
     description:
       "Pagaiare vicino alla riva, provare il SUP o avvicinarsi alla vela. Una lezione o un’uscita da scegliere con un centro nautico, secondo esperienza, stagione e condizioni del lago.",
     detail:
@@ -287,7 +952,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Benessere e tempo per sé",
     location: "Struttura da scegliere sul lago",
     icon: "sparkles",
-    summary: "Si conceda una pausa in spa o una sessione di yoga, scegliendo il momento ideale del soggiorno.",
+    summary:
+      "Si conceda una pausa in spa o una sessione di yoga, scegliendo il momento ideale del soggiorno.",
     description:
       "Una pausa in spa, una sessione di yoga, un momento dedicato soltanto a sé. Il piacere di rallentare tra una visita e una cena, scegliendo la struttura e l’attività più adatte al soggiorno.",
     detail:
@@ -302,7 +968,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Noleggio moto d’acqua con patente nautica",
     location: "Centro nautico da concordare sul lago scelto",
     icon: "waves",
-    summary: "Viva il lago in moto d’acqua. Noleggio su richiesta per ospiti con patente nautica valida.",
+    summary:
+      "Viva il lago in moto d’acqua. Noleggio su richiesta per ospiti con patente nautica valida.",
     description:
       "Il noleggio è riservato a chi possiede una patente nautica valida e idonea alla conduzione del mezzo. Verifichiamo disponibilità, documenti, aree di navigazione e condizioni di noleggio con l’operatore prima della conferma.",
     detail:
@@ -317,7 +984,8 @@ export const EXPERIENCES: readonly Experience[] = [
     title: "Visit Milano",
     location: "Milano · escursione dal lago",
     icon: "landmark",
-    summary: "Parta dal lago alla scoperta di Milano, tra arte, moda, shopping e una possibile sosta gourmet.",
+    summary:
+      "Parta dal lago alla scoperta di Milano, tra arte, moda, shopping e una possibile sosta gourmet.",
     description:
       "Dal lago a Milano per una giornata tra il Duomo, la Galleria Vittorio Emanuele II e i quartieri della moda. La visita può abbinare accompagnamento culturale, appuntamenti per lo shopping e una sosta gourmet, seguendo i suoi interessi.",
     detail:
@@ -333,7 +1001,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Circuito da concordare in base al soggiorno",
     icon: "flag",
     featured: true,
-    summary: "Condivida l’emozione della pista con una sessione di kart o una sfida per il suo gruppo.",
+    summary:
+      "Condivida l’emozione della pista con una sessione di kart o una sfida per il suo gruppo.",
     description:
       "Una pausa adrenalinica da condividere in coppia, tra amici o con il proprio gruppo: sessioni di kart su un circuito selezionato in base al soggiorno e alla preparazione dei partecipanti.",
     detail:
@@ -366,7 +1035,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Stresa · Isola Bella · Isola Madre",
     icon: "landmark",
     featured: true,
-    summary: "Navighi da Stresa verso le Isole Borromee e scopra palazzi e giardini in una visita accompagnata.",
+    summary:
+      "Navighi da Stresa verso le Isole Borromee e scopra palazzi e giardini in una visita accompagnata.",
     description:
       "Da Stresa alle Isole Borromee, tra palazzi, giardini e scorci sull’acqua. Una visita accompagnata a Isola Bella o Isola Madre, da completare con una sosta sull’Isola dei Pescatori quando il programma lo consente.",
     detail:
@@ -382,7 +1052,8 @@ export const EXPERIENCES: readonly Experience[] = [
     location: "Leggiuno · sponda lombarda",
     icon: "landmark",
     featured: true,
-    summary: "Visiti l’eremo di Santa Caterina del Sasso, affacciato sul Verbano, e scopra la sponda lombarda.",
+    summary:
+      "Visiti l’eremo di Santa Caterina del Sasso, affacciato sul Verbano, e scopra la sponda lombarda.",
     description:
       "Un eremo affacciato sulla parete rocciosa, con il Lago Maggiore davanti agli occhi. Una visita accompagnata a Santa Caterina del Sasso, da abbinare a una passeggiata o a un pranzo sulla sponda lombarda.",
     detail:

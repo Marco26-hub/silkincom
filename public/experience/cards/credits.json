@@ -46,20 +46,47 @@
   },
   {
     "id": "milano",
-    "title": "File:Duomo di Milano di notte.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_di_notte.jpg",
-    "author": "Alecasola",
+    "title": "File:Galleria Vittorio Emanuele II (Milan) - Interior 20150808-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II_(Milan)_-_Interior_20150808-2.jpg",
+    "author": "Suicasmo",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "WebP conversion; responsive display crop"
+    "changes": "Resize and WebP conversion; responsive display crop; no AI alteration"
   },
   {
     "id": "milano-maggiore",
-    "title": "File:Galleria Vittorio Emanuele II, Milan, interior.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II,_Milan,_interior.jpg",
-    "author": "Gerda Arendt",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "WebP conversion; responsive display crop"
+    "title": "File:Galleria Vittorio Emanuele II (Milan) - Interior 20150808-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II_(Milan)_-_Interior_20150808-2.jpg",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resize and WebP conversion; responsive display crop; no AI alteration"
+  },
+  {
+    "id": "orrido-bellano",
+    "title": "File:L'Orrido di Bellano.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:L%27Orrido_di_Bellano.jpg",
+    "author": "Alisa58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resize and WebP conversion; responsive display crop; no AI alteration"
+  },
+  {
+    "id": "orrido-faggeto",
+    "title": "File:Faggeto Lario - Orrido di Faggeto Lario - 2026-09-08 17-16-20 004.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Faggeto_Lario_-_Orrido_di_Faggeto_Lario_-_2026-09-08_17-16-20_004.jpg",
+    "author": "Pietro_Berra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resize and WebP conversion; responsive display crop; no AI alteration"
+  },
+  {
+    "id": "orrido-nesso",
+    "title": "File:Acque verdi. Orrido di Nesso.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Acque_verdi._Orrido_di_Nesso.jpg",
+    "author": "Daniela Manili Pessina",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resize and WebP conversion; responsive display crop; no AI alteration"
   }
 ]

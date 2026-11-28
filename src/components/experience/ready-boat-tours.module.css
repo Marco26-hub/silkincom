@@ -1,0 +1,201 @@
+.section {
+  margin: 48px 0;
+  padding: clamp(14px, 4vw, 48px);
+  background: #171717;
+  color: #fffdf8;
+  scroll-margin-top: 200px;
+}
+.section h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 12px 0 18px;
+}
+.section > p:not(.eyebrow) {
+  max-width: 780px;
+  line-height: 1.7;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  color: #d4af37;
+  text-transform: uppercase;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+.card {
+  background: #fffdf8;
+  color: #171717;
+  min-width: 0;
+}
+.card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  height: auto;
+  object-fit: cover;
+}
+.content {
+  padding: clamp(16px, 2.3vw, 24px);
+}
+.content h3 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 10px 0;
+}
+.content p {
+  line-height: 1.65;
+}
+.content .eyebrow {
+  color: #7c6015;
+}
+.content > span,
+.price {
+  font-size: 14px;
+}
+.card button,
+.primary {
+  background: #171717;
+  color: #fffdf8;
+  padding: 14px 18px;
+  border: 1px solid #171717;
+  font-size: 16px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.card button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 15px;
+  margin: 18px 0;
+}
+.section .card .choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 15px;
+  padding: 12px;
+  border: 1px solid #b8aa8b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.section .card .choice input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #7c6015;
+  margin: 0;
+  padding: 0;
+}
+.section .card .choice:has(input:checked) {
+  background: #f3ecd8;
+  border-color: #7c6015;
+}
+.caption {
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.dialog {
+  padding: 0;
+  border: 0;
+  width: min(900px, calc(100vw - 32px));
+  max-height: 90dvh;
+  background: #fffdf8;
+  color: #171717;
+  overflow: auto;
+}
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+.dialogContent {
+  position: relative;
+}
+.dialogContent > img {
+  width: 100%;
+  height: clamp(180px, 35vw, 360px);
+  object-fit: cover;
+}
+.details {
+  padding: clamp(20px, 4vw, 40px);
+}
+.details h2 {
+  font-size: clamp(28px, 4vw, 40px);
+}
+.details .eyebrow {
+  color: #7c6015;
+}
+.details p,
+.details li {
+  line-height: 1.7;
+}
+.details ol {
+  padding-left: 24px;
+  margin: 24px 0;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid #171717;
+  background: #fffdf8;
+  color: #171717;
+  width: 48px;
+  height: 48px;
+  font-size: 30px;
+  cursor: pointer;
+}
+.section button:focus-visible,
+.choice:focus-within {
+  outline: 3px solid #d4af37;
+  outline-offset: 4px;
+}
+@media (min-width: 651px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+:global(body):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.boatPicker {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  margin: 18px 0;
+}
+.boatPicker select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px;
+  background: #fffdf8;
+  color: #171717;
+  border: 1px solid #aaa;
+  font: inherit;
+  font-size: 16px;
+}
+.price {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card > img[src$="little-angel-aerial.webp"] {
+  object-position: 50% 15%;
+}
+.dialogContent > img[src$="little-angel-aerial.webp"] {
+  height: clamp(320px, 65vw, 650px);
+  object-position: 50% 15%;
+}
