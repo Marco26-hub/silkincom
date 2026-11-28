@@ -14,8 +14,13 @@ with sync_playwright() as p:
         villa=page.locator('#experience-christmas-cipressi')
         expect(como).to_be_visible()
         expect(villa).to_be_visible()
-        expect(como.locator('figcaption')).to_have_text('Foto reale')
-        assert 'christmas-como-real-' in como.locator('img').get_attribute('src')
+        expect(como.locator('figcaption')).to_contain_text('Foto reale')
+        expect(como.locator('figcaption')).to_contain_text('Archivio Comune di Como')
+        assert 'christmas-como-market-' in como.locator('img').get_attribute('src')
+        assert como.locator('img').evaluate('(i)=>getComputedStyle(i).objectFit')=='contain'
+        journey=page.locator('[data-journey=first] img')
+        assert 'journey-first-lario-' in journey.get_attribute('src')
+        assert journey.get_attribute('alt')=='Il primo incontro con il Lario'
         for card in [como,villa]:
             card.locator('input[name="activity"]').check()
             assert card.locator('img').evaluate('(i)=>i.complete && i.naturalWidth>0')

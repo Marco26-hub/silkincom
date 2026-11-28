@@ -2329,6 +2329,12 @@
   object-fit: cover;
   object-position: center;
 }
+.journeyPhoto[data-journey="first"] {
+  min-height: clamp(230px, 42vw, 360px);
+}
+.journeyPhoto[data-journey="first"] img {
+  object-position: 60% 35%;
+}
 .journeyBody {
   display: grid;
   justify-items: start;
@@ -2387,4 +2393,30 @@
   font-size: .875rem;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* The Comune photograph is CC BY-ND: show the complete original composition. */
+.unifiedForm .activityCatalogue .cardImage.marketPhoto {
+  aspect-ratio: auto;
+}
+.marketPhotoFrame {
+  position: relative;
+  aspect-ratio: 96 / 35;
+}
+.unifiedForm .activityCatalogue .marketPhoto .cardPhoto {
+  object-fit: contain;
+  transform: none;
+}
+.marketPhoto .marketPhotoCaption {
+  position: static;
+  display: block;
+  max-width: none;
+  padding: 6px 10px;
+  background: #f7f2ea;
+  color: #514a3a;
+  line-height: 1.5;
+}
+.marketPhotoCaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

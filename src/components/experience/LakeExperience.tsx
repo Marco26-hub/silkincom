@@ -69,7 +69,7 @@ const LOCATION_PHOTO_IDS = new Set([
   "orrido-nesso",
 ]);
 function cardImage(id: string, lake: "como" | "maggiore") {
-  if (id === "christmas-como") return "/experience/cards/christmas-como-real.webp";
+  if (id === "christmas-como") return "/experience/cards/christmas-como-market.webp";
   if (id.startsWith("christmas-")) return `/experience/cards/${id}.webp`;
   if (LOCATION_PHOTO_IDS.has(id)) return `/experience/cards/${id}.webp`;
   if (id.startsWith("orrido-"))
@@ -623,8 +623,20 @@ export function LakeExperience({
     const Icon = ICONS[item.icon];
     const selected = isInterestSelected(item.title);
     const realPhoto = item.id === "jet-ski" || LOCATION_PHOTO_IDS.has(item.id);
+    const marketPhoto = item.id === "christmas-como";
     const chosenBoat = BOAT_PACKAGES.find((option) =>
       interests.includes(`Barca · ${option.title}`),
+    );
+    const photo = (
+      <ExperienceImage
+        src={cardImage(item.id, experienceLake)}
+        loading="lazy"
+        alt={item.title}
+        sizes={item.id === "boat"
+          ? "(max-width: 700px) calc(100vw - 64px), (max-width: 1100px) 34vw, 30vw"
+          : "(max-width: 600px) calc(100vw - 64px), (max-width: 1100px) 30vw, 20vw"}
+        className={styles.cardPhoto}
+      />
     );
     return (
       <article
@@ -643,28 +655,19 @@ export function LakeExperience({
             aria-hidden="true"
           />
         )}
-        <figure className={styles.cardImage}>
-          <ExperienceImage
-            src={cardImage(item.id, experienceLake)}
-            loading="lazy"
-            alt={item.title}
-            sizes={
-              item.id === "boat"
-                ? "(max-width: 700px) calc(100vw - 64px), (max-width: 1100px) 34vw, 30vw"
-                : "(max-width: 600px) calc(100vw - 64px), (max-width: 1100px) 30vw, 20vw"
-            }
-            className={styles.cardPhoto}
-          />
+        <figure className={`${styles.cardImage} ${marketPhoto ? styles.marketPhoto : ""}`}>
+          {marketPhoto ? <div className={styles.marketPhotoFrame}>{photo}</div> : photo}
           <figcaption
             className={
               realPhoto
-                ? styles.imageDisclaimer
+                ? `${styles.imageDisclaimer} ${marketPhoto ? styles.marketPhotoCaption : ""}`
                 : `${styles.imageDisclaimer} ${styles.aiImageDisclaimer}`
             }
           >
             {realPhoto
               ? t("Foto reale")
               : t("Immagine illustrativa generata con AI")}
+            {marketPhoto && <> · <a href="https://www.nataleacomo.it/mercatini/" target="_blank" rel="noreferrer">Archivio Comune di Como</a></>}
           </figcaption>
         </figure>
         <div className={styles.cardTop}>
@@ -1238,10 +1241,10 @@ export function LakeExperience({
                   ))}
                 </div>
                 <div className={styles.journeyPanel}>
-                  <div className={styles.journeyPhoto}>
+                  <div className={styles.journeyPhoto} data-journey={journey.id}>
                     <ExperienceImage
-                      src={cardImage(journey.interests[0], experienceLake)}
-                      alt=""
+                      src={journey.id === "first" ? "/experience/cards/journey-first-lario.webp" : cardImage(journey.interests[0], experienceLake)}
+                      alt={journey.title}
                       sizes="(max-width: 719px) 90vw, 38vw"
                     />
                   </div>

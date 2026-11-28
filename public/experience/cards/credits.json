@@ -91,11 +91,20 @@
   },
   {
     "id": "christmas-como",
-    "title": "Natale al Duomo Como (2016)",
-    "source": "https://commons.wikimedia.org/wiki/File:Natale_al_Duomo_Como.jpg",
-    "author": "Francesca Iannazzo",
+    "title": "Mercatini di Natale in Piazza Perretta, Como",
+    "source": "https://www.nataleacomo.it/mercatini/",
+    "author": "Archivio Comune di Como · Natale a Como",
+    "license": "CC BY-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "changes": "Original photograph preserved in full. Technical proportional resizing and WebP encoding only; no cropping, filters, retouching or AI. Use terms: https://www.nataleacomo.it/footer/policy/ . Attribution: https://www.nataleacomo.it/footer/credits/ ."
+  },
+  {
+    "id": "journey-first-lario",
+    "title": "Villa del Balbianello sul lago di Como",
+    "source": "https://commons.wikimedia.org/wiki/File:Villa_del_Balbianello_sul_lago_di_Como.jpg",
+    "author": "Manuela Giraudo",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "changes": "Resize, WebP conversion and responsive display crop; historical Christmas photograph, not the 2026 market layout."
+    "changes": "Proportional resizing, WebP conversion and responsive display crop. No AI or colour alteration."
   }
 ]

@@ -655,21 +655,44 @@
       "height": 900
     }
   ],
-  "/experience/cards/christmas-como-real.webp": [
+  "/experience/cards/christmas-como-market.webp": [
     {
-      "src": "/experience/responsive/experience/cards/christmas-como-real-480.webp",
+      "src": "/experience/responsive/experience/cards/christmas-como-market-480.webp",
       "width": 480,
-      "height": 320
+      "height": 175,
+      "bytes": 24590
     },
     {
-      "src": "/experience/responsive/experience/cards/christmas-como-real-768.webp",
+      "src": "/experience/responsive/experience/cards/christmas-como-market-768.webp",
       "width": 768,
-      "height": 512
+      "height": 280,
+      "bytes": 52080
     },
     {
-      "src": "/experience/responsive/experience/cards/christmas-como-real-1200.webp",
+      "src": "/experience/responsive/experience/cards/christmas-como-market-1200.webp",
       "width": 1200,
-      "height": 800
+      "height": 438,
+      "bytes": 102620
+    }
+  ],
+  "/experience/cards/journey-first-lario.webp": [
+    {
+      "src": "/experience/responsive/experience/cards/journey-first-lario-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 73890
+    },
+    {
+      "src": "/experience/responsive/experience/cards/journey-first-lario-768.webp",
+      "width": 768,
+      "height": 576,
+      "bytes": 187184
+    },
+    {
+      "src": "/experience/responsive/experience/cards/journey-first-lario-1200.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 428282
     }
   ]
 }
