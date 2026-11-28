@@ -1,5 +1,18 @@
 # SILKinCOM — Handoff per nuova sessione
 
+## Experience · aggiornamento 28 novembre 2026
+
+- Branch di rilascio `codex/experience-final-release`, riallineato a `origin/main` (`daba768`). Primo commit: `c4d960e`. Nessun push/deploy eseguito in questa lavorazione; completare il commit finale e ottenere conferma prima del push secondo AGENTS.md.
+- Sei itinerari barca, 23 varianti, 58 tariffe già importate. Prezzi solo admin. Prima del rilascio verificare che tutte le immagini referenziate siano tracciate. Giornata privata: First One laterale in navigazione (`first-one-premium-cruise.webp`); Laglio: foto esterna distinta (`first-one.webp`).
+- Nuove card Natale a Como e Villa Cipressi, sette lingue, fonti ufficiali e scadenze stagionali in `docs/experience/christmas-2026.md`. NCC/barca per Varenna sincronizzati tra card e recapiti. Foto Como reale con crediti CC BY-SA; giardino Cipressi illustrativo AI dichiarato.
+- Migration Experience rinumerata **062** per non sovrapporsi alla 061 di sicurezza già su main. Applicata in produzione dal SQL Editor Supabase il 28 novembre: `booking_mode=request`, `booking_calendar_url=''`. RLS invariata. URL query: https://supabase.com/dashboard/project/fjudulhxsafjizcmrifw/sql/0edd2a73-634e-4a27-9dd9-9760a6fed281 . Verifica screenshot `/private/tmp/silkincom-experience-migration.png`. La dashboard mostra ancora avviso quota organizzazione, restrizioni annunciate dal 19 dicembre se persiste il superamento: non attestare risolto.
+- Gestione prenotazioni MANUALE; calendario futuro predisposto solo come preferenza e campo URL, nessuna API o disponibilità inventata.
+- Verifiche: build Next.js completata (1456 pagine), TypeScript, 44 controlli Postgres isolato, tariffe, PDF/email simulata, E2E admin/cliente, sei itinerari e Natale a 320/390/1440px, HTTP/SEO sette lingue. Ricontrollare dopo gli ultimi cambi immagine se necessario.
+- Locale Node 26 per Supabase recente; Zod locale riallineato alla 4.6.7 usata da main. Server dev: hostname **localhost**, porta 3033; non usare solo 127.0.0.1 (rewrite italiano ciclico). node_modules rimane link temporaneo non tracciato.
+- Stripe: nessun addebito reale eseguito. Marco ha chiesto di lasciare la verifica Stripe per ultima perché già eseguita in precedenza. Scheda Chrome richiede login. Non dichiarare testato in questa sessione il pagamento live completo.
+- Resend: chiave locale restituisce 401; sessione browser non autenticata. Le variabili produzione esistono su Vercel ma `vercel env pull` ha restituito valori vuoti, quindi non sovrascriverle con env locali. Config produzione non validata, nessuna email reale inviata. File temporaneo env in `/private/tmp/silkincom-experience-production.env`, non pubblicare.
+
+
 Documento di contesto per proseguire il lavoro. Per Experience, partire dalla sezione seguente; le sezioni di luglio restano come storico.
 Ultimo aggiornamento: **19 novembre 2026** · ultimo commit Experience verificato in produzione: `f3b86ac`.
 

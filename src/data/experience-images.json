@@ -637,5 +637,39 @@
       "src": "/experience/responsive/experience/cards/orrido-nesso-1200.webp",
       "bytes": 136546
     }
+  ],
+  "/experience/cards/christmas-cipressi.webp": [
+    {
+      "src": "/experience/responsive/experience/cards/christmas-cipressi-480.webp",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "src": "/experience/responsive/experience/cards/christmas-cipressi-768.webp",
+      "width": 768,
+      "height": 576
+    },
+    {
+      "src": "/experience/responsive/experience/cards/christmas-cipressi-1200.webp",
+      "width": 1200,
+      "height": 900
+    }
+  ],
+  "/experience/cards/christmas-como-real.webp": [
+    {
+      "src": "/experience/responsive/experience/cards/christmas-como-real-480.webp",
+      "width": 480,
+      "height": 320
+    },
+    {
+      "src": "/experience/responsive/experience/cards/christmas-como-real-768.webp",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "src": "/experience/responsive/experience/cards/christmas-como-real-1200.webp",
+      "width": 1200,
+      "height": 800
+    }
   ]
 }

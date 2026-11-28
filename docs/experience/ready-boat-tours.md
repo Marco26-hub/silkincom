@@ -48,7 +48,12 @@ The original four brochure routes retain their IDs. The third is now visibly tit
 
 Milan uses a real Galleria Vittorio Emanuele II photograph. Bellano, Faggeto and Nesso have three separate real location photographs, replacing their shared generic outdoor image. Credits and reuse licenses are in public/experience/cards/credits.json; only resize/WebP conversion/display crops. Responsive image manifest updated without hosted optimization. Correct real-photo captions; rejected a blurry Faggeto candidate. Source candidates and metadata retained in output/experience/location-photos.
 
-Ready-tour layout starts with one column for mobile and switches to two columns above 650 px. Touch controls at least 44–48 px, native accessible modal with keyboard focus, no public prices. Canonicals, hreflang and WebPage/ItemList remain; six route images and anchor URLs are included in structured data. Development stays noindex. Italian local routing has a pre-existing redirect loop, so browser QA currently uses /en/experience; translation coverage is checked for all seven languages.
+Ready-tour layout starts with one column for mobile and switches to two columns above 650 px. Touch controls at least 44–48 px, native accessible modal with keyboard focus, no public prices. Canonicals, hreflang and WebPage/ItemList remain; six route images and anchor URLs are included in structured data. Development stays noindex. Local preview uses hostname localhost consistently with next-intl rewrites; Italian and all six other locales now return HTTP 200. Binding the dev server only to 127.0.0.1 caused the earlier Italian rewrite loop.
 
 
 Final targeted checks: TypeScript; supplier PDF/email mock isolation suite; 58 tariffs/23 variants pricing and guest-band checks; six-route E2E at 320/390/1440 px (dialogs, focus, add/remove, persistence); four location-photo checks at 320/390/1440 px (distinct assets, responsive load, real captions, no overflow/JS errors). English rendered SEO checked: one H1, production canonical, 8 hreflang entries, 29 unique structured entries and six route photos, development noindex. All seven ready-tour and UI dictionaries covered. No live send, payment, push or deploy in this iteration.
+
+
+## Photo diversity, 28 November
+
+All six itinerary opening photos are distinct. Full-day First One uses authorized first-one-extra-7.jpg (premium lateral navigation view), Finisterre uses the selected interior, and Tornado uses the selected cockpit. Laglio retains the exterior First One photograph. The selected model still controls the image in card and dialog. Original source and permission inventory: output/experience/boats/bs-originals/sources.json.

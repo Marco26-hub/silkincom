@@ -11,4 +11,4 @@ Quindi nessuna preferenza abilita incassi immediati o disponibilità fittizie. E
 
 Prima di attivare la prenotazione diretta servono piattaforma/API del fornitore e credenziali lato server, tariffe associate a barca e durata, blocco atomico dello slot con scadenza, Stripe Checkout al 50%, conferma della prenotazione al pagamento e rilascio dello slot per scadenza o annullamento. Vanno provate concorrenza sullo stesso slot, webhook duplicati e indisponibilità del calendario. Il prezzo deve sempre provenire dal server.
 
-La migration 062 aggiunge i due campi senza modificare permessi o dati dei clienti. Non è stata applicata al database live durante questa modifica.
+La migration 062 aggiunge i due campi senza modificare permessi o dati dei clienti. Applicata al database live il 28 novembre 2026 dal SQL Editor Supabase. Verificati entrambi i campi: booking_mode predefinito request e booking_calendar_url vuoto. Nessuna modifica ai pagamenti o ai permessi.

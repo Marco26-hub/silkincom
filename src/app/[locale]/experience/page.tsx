@@ -92,7 +92,7 @@ export default async function ExperiencePage({
   }
   const { content, copy, t } = await getExperienceLocale(locale);
   const listedExperiences = content.EXPERIENCES.filter(
-    (item) => !item.parentTour,
+    (item) => !item.parentTour && (!item.seasonUntil || new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }) <= item.seasonUntil),
   );
   const schema = {
     "@context": "https://schema.org",

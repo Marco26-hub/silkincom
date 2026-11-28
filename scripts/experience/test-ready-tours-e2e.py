@@ -21,6 +21,8 @@ with sync_playwright() as p:
         section = page.locator('#experience-ready-tours')
         expect(section).to_be_visible()
         expect(section.locator('article')).to_have_count(6)
+        initial_photos = section.locator('article > img').evaluate_all('(images) => images.map(image => image.getAttribute("src"))')
+        assert len(set(initial_photos)) == 6, 'Different itineraries repeat the same opening photograph'
         assert '€' not in section.inner_text(), 'Public catalogue exposes prices'
         assert 'B&S' not in section.inner_text()
         assert 'Bellano Water Taxi' not in section.inner_text()

@@ -62,12 +62,15 @@ const SHARED_IMAGE_IDS = new Set([
   "milano",
 ]);
 const LOCATION_PHOTO_IDS = new Set([
+  "christmas-como",
   "milano",
   "orrido-bellano",
   "orrido-faggeto",
   "orrido-nesso",
 ]);
 function cardImage(id: string, lake: "como" | "maggiore") {
+  if (id === "christmas-como") return "/experience/cards/christmas-como-real.webp";
+  if (id.startsWith("christmas-")) return `/experience/cards/${id}.webp`;
   if (LOCATION_PHOTO_IDS.has(id)) return `/experience/cards/${id}.webp`;
   if (id.startsWith("orrido-"))
     return `/experience/cards/outdoor${lake === "maggiore" ? "-maggiore" : ""}.webp`;
@@ -110,6 +113,14 @@ const EXPERIENCE_SOURCES: Record<
     url: string;
   }
 > = {
+  "christmas-como": {
+    label: "Informazioni del gestore",
+    url: "https://www.nataleacomo.it/mercatini/",
+  },
+  "christmas-cipressi": {
+    label: "Informazioni del gestore",
+    url: "https://www.rcollectionhotels.it/it/hotel-villa-cipressi/christmas-garden",
+  },
   islands: {
     label: "Aperture e informazioni di Terre Borromeo",
     url: "https://terreborromeo.it/",
@@ -327,6 +338,7 @@ export function LakeExperience({
       item.id !== "boat" &&
       !item.readyTour &&
       !item.parentTour &&
+      (!item.seasonUntil || today <= item.seasonUntil) &&
       item.lakes.includes(experienceLake) &&
       (category === "selection" || item.category === category),
   );
@@ -353,7 +365,7 @@ export function LakeExperience({
   );
   const priority =
     experienceLake === "como"
-      ? ["boat", "silk", "gourmet", "golf", "milano", "jet-ski"]
+      ? ["christmas-como", "christmas-cipressi", "boat", "silk", "gourmet", "golf", "milano", "jet-ski"]
       : ["boat", "islands", "gourmet", "golf-maggiore", "milano", "jet-ski"];
   const orderedExperiences = [...EXPERIENCES].sort((a, b) => {
     const rank = (id: string) =>
@@ -743,6 +755,18 @@ export function LakeExperience({
           </span>
           <span className="sr-only">: {item.title}</span>
         </label>
+        {item.id === "christmas-cipressi" && (
+          <fieldset className={styles.choiceGroup}>
+            <legend>{t("Ci occupiamo anche dei dettagli")}</legend>
+            {LOGISTICS.filter((service) => service.id.startsWith("varenna-")).map((service) => (
+              <label key={service.id} className={styles.activityChoice}>
+                <input type="checkbox" checked={interests.includes(service.title)}
+                  onChange={() => toggleInterest(service.title)} />
+                <span><strong>{service.title}</strong><br />{service.summary}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
         {item.id === "boat" && (
           <div className={styles.boatOptions}>
             <h4>{t("La sua formula in barca")}</h4>

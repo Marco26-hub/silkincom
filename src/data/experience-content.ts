@@ -51,6 +51,7 @@ type Experience = {
   format: string;
   icon: string;
   featured?: boolean;
+  seasonUntil?: string;
   readyTour?: boolean;
   photo?: string;
   parentTour?: string;
@@ -60,6 +61,38 @@ type Experience = {
   rateGuests?: number;
 };
 export const EXPERIENCES: readonly Experience[] = [
+{
+  "id": "christmas-como",
+  "seasonUntil": "2027-01-06",
+  "lakes": [
+    "como"
+  ],
+  "category": "city",
+  "icon": "landmark",
+  "title": "Natale a Como · luci e mercatini",
+  "location": "Como · centro storico",
+  "summary": "Una passeggiata tra le casette natalizie, le vie illuminate e il lungolago, con il tempo per una sosta speciale.",
+  "description": "Dal 21 novembre 2026 al 6 gennaio 2027: mercatini in piazza Perretta e passeggiata nel centro di Como.",
+  "detail": "Percorso su richiesta. Acquisti, consumazioni, guida e trasferimenti si concordano nel preventivo. Aperture e programma vengono verificati per la data scelta.",
+  "duration": "Mezza giornata da personalizzare",
+  "format": "Natale 2026 · su richiesta"
+},
+{
+  "id": "christmas-cipressi",
+  "seasonUntil": "2027-01-10",
+  "lakes": [
+    "como"
+  ],
+  "category": "city",
+  "icon": "landmark",
+  "title": "Villa Cipressi · Christmas Garden",
+  "location": "Varenna · Villa Cipressi",
+  "summary": "I giardini affacciati sul lago, le luci natalizie e una passeggiata a Varenna: un momento da vivere con calma.",
+  "description": "Christmas Garden dal 1 novembre 2026 al 10 gennaio 2027. Possibilità di pick-up in NCC o trasferimento privato in barca verso Varenna.",
+  "detail": "Ingresso e fascia oraria da confermare. Partenza, rientro, approdo, eventuale tratto a piedi, meteo e supplementi vengono definiti nel preventivo. Nessun attracco diretto alla villa è garantito. Biglietti, guida e consumazioni non sono inclusi automaticamente.",
+  "duration": "Visita e trasferimenti da concordare",
+  "format": "Natale 2026 · ingresso su conferma"
+},
   {
     lakes: ["como"],
     category: "lake",
@@ -76,7 +109,7 @@ export const EXPERIENCES: readonly Experience[] = [
       "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
     duration: "8 ore",
     readyTour: false,
-    photo: "/experience/boats/finisterre.webp",
+    photo: "/experience/boats/finisterre-onboard.webp",
     parentTour: "ready-full-day",
     boatName: "Finisterre",
     boatStyle: "Comfort",
@@ -99,7 +132,7 @@ export const EXPERIENCES: readonly Experience[] = [
       "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
     duration: "8 ore",
     readyTour: false,
-    photo: "/experience/boats/tornado.webp",
+    photo: "/experience/boats/tornado-cockpit.webp",
     parentTour: "ready-full-day",
     boatName: "Tornado",
     boatStyle: "Sport",
@@ -122,7 +155,7 @@ export const EXPERIENCES: readonly Experience[] = [
       "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
     duration: "8 ore",
     readyTour: false,
-    photo: "/experience/boats/first-one.webp",
+    photo: "/experience/boats/first-one-premium-cruise.webp",
     parentTour: "ready-full-day",
     boatName: "First One",
     boatStyle: "Signature",
@@ -677,7 +710,7 @@ export const EXPERIENCES: readonly Experience[] = [
       "Traccia indicativa da adattare all’imbarco e ai tempi degli ospiti. Soste a terra e visite alle ville si organizzano previa disponibilità; ingressi, pranzo e guida a terra non sono inclusi automaticamente. Le residenze private si ammirano soltanto dall’acqua.",
     duration: "8 ore",
     readyTour: true,
-    photo: "/experience/boats/first-one.webp",
+    photo: "/experience/boats/first-one-premium-cruise.webp",
   },
   {
     lakes: ["como"],
@@ -1225,6 +1258,16 @@ export const JOURNEYS = [
   },
 ] as const;
 export const LOGISTICS = [
+{
+  "id": "varenna-ncc",
+  "title": "Pick-up NCC per Varenna",
+  "summary": "Auto o van con autista: partenza, rientro e tariffa da concordare."
+},
+{
+  "id": "varenna-boat",
+  "title": "Trasferimento in barca per Varenna",
+  "summary": "Barca privata con capitano: pontile, rientro, meteo e supplementi da confermare."
+},
   {
     id: "pickup",
     title: "Pick-up in aeroporto o in stazione",
