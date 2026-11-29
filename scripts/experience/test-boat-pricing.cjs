@@ -28,6 +28,19 @@ const { tripPayloadSchema } = load("@/lib/experience-trips");
 const { servicePricingBreakdown, requestedServiceRates } = load(
   "@/lib/experience-admin",
 );
+const tattoo = EXPERIENCES.find(item => item.id === "tattoo-maggiore");
+assert.deepEqual(tattoo.lakes, ["maggiore"]);
+assert.equal(tattoo.rateTitle, tattoo.title);
+const tattooRate = { experience_id: "custom", title: tattoo.rateTitle, active: true, cost_cents: null, price_cents: null, supplier_id: "cor-meum" };
+assert.deepEqual(requestedServiceRates("activity:tattoo-maggiore", 1, [tattooRate]), [tattooRate]);
+const { tripSelectionIds, MAX_TRIP_SELECTIONS } = load("@/lib/experience-trips");
+const selectedIds = tripSelectionIds.filter(id => id.startsWith("activity:")).slice(0, MAX_TRIP_SELECTIONS);
+const draft = { version: 1, ids: selectedIds, lake: "Lago Maggiore" };
+assert.ok(tripPayloadSchema.safeParse(draft).success);
+assert.ok(!tripPayloadSchema.safeParse({ ...draft, ids: [...selectedIds, tripSelectionIds.find(id => !selectedIds.includes(id))] }).success);
+const details = { arrival: "2027-02-29", departure: "", guests: 1, budget: "", experienceStyle: "", arrivalPoint: "", hotel: "", stops: [], notes: "" };
+assert.ok(!tripPayloadSchema.safeParse({ ...draft, details }).success);
+assert.ok(tripPayloadSchema.safeParse({ ...draft, details: { ...details, arrival: "2028-02-29" } }).success);
 assert.equal(retailCents(50000).priceCents, 59000);
 assert.equal(retailCents(49500).priceCents, 58500);
 let count = 0;

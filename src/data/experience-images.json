@@ -694,5 +694,25 @@
       "height": 900,
       "bytes": 428282
     }
+  ],
+  "/experience/cards/tattoo-maggiore.webp": [
+    {
+      "src": "/experience/responsive/experience/cards/tattoo-maggiore-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 33352
+    },
+    {
+      "src": "/experience/responsive/experience/cards/tattoo-maggiore-768.webp",
+      "width": 768,
+      "height": 576,
+      "bytes": 71206
+    },
+    {
+      "src": "/experience/responsive/experience/cards/tattoo-maggiore-1200.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 147084
+    }
   ]
 }

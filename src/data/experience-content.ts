@@ -62,6 +62,22 @@ type Experience = {
 };
 export const EXPERIENCES: readonly Experience[] = [
 {
+  "id": "tattoo-maggiore",
+  "lakes": [
+    "maggiore"
+  ],
+  "category": "city",
+  "icon": "palette",
+  "title": "Tattoo Experience sul Lago Maggiore",
+  "rateTitle": "Tattoo Experience sul Lago Maggiore",
+  "location": "Lago Maggiore · appuntamento in studio",
+  "summary": "Un ricordo del viaggio da portare sulla pelle: un incontro con un tatuatore per dare forma a un disegno personale.",
+  "description": "Una consulenza dedicata al suo stile, al soggetto e alla posizione desiderata, seguita da una proposta per il tatuaggio e da un appuntamento in studio.",
+  "detail": "Proposta per ospiti maggiorenni, su conferma dello studio. Artista, disegno, durata, costo e condizioni si concordano prima della prenotazione. Il tatuaggio richiede la consulenza e il consenso previsti dallo studio; le altre attività del viaggio si coordinano seguendo le indicazioni del professionista. Trasferimenti da quotare separatamente.",
+  "duration": "Da concordare con l’artista",
+  "format": "Consulenza e tatuaggio su appuntamento"
+},
+{
   "id": "christmas-como",
   "seasonUntil": "2027-01-06",
   "lakes": [

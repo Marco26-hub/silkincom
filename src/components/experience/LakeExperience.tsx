@@ -366,7 +366,7 @@ export function LakeExperience({
   const priority =
     experienceLake === "como"
       ? ["christmas-como", "christmas-cipressi", "boat", "silk", "gourmet", "golf", "milano", "jet-ski"]
-      : ["boat", "islands", "gourmet", "golf-maggiore", "milano", "jet-ski"];
+      : ["boat", "islands", "tattoo-maggiore", "gourmet", "golf-maggiore", "milano", "jet-ski"];
   const orderedExperiences = [...EXPERIENCES].sort((a, b) => {
     const rank = (id: string) =>
       priority.includes(id) ? priority.indexOf(id) : priority.length;
@@ -1066,7 +1066,9 @@ export function LakeExperience({
           {draftWarning && (
             <p role="alert" className={styles.selectionNotice}>
               {t(
-                "Le scelte non possono essere conservate in questa scheda. Può comunque compilare il modulo oppure salvarle nel suo account.",
+                draftWarning === "limit"
+                  ? "Può scegliere fino a 30 servizi per viaggio. Rimuova una scelta prima di aggiungerne un’altra."
+                  : "Le scelte non possono essere conservate in questa scheda. Può comunque compilare il modulo oppure salvarle nel suo account.",
               )}
             </p>
           )}

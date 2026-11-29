@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState, type SetStateAction } from "react";
-import { EXPERIENCE_DRAFT_KEY, type TripPayload } from "@/lib/experience-trips";
+import {
+  EXPERIENCE_DRAFT_KEY,
+  MAX_TRIP_SELECTIONS,
+  type TripPayload,
+} from "@/lib/experience-trips";
 
 type Option = { id: string; value: string };
 const STORAGE_KEY = EXPERIENCE_DRAFT_KEY;
@@ -18,9 +22,9 @@ export function useExperienceDraft(options: readonly Option[]) {
   const [ids, setIds] = useState<string[]>([]);
   const [lake, setLake] = useState("Da scegliere insieme");
   const [ready, setReady] = useState(false);
-  const [draftWarning, setDraftWarning] = useState<"restore" | "save" | null>(
-    null,
-  );
+  const [draftWarning, setDraftWarning] = useState<
+    "restore" | "save" | "limit" | null
+  >(null);
 
   useEffect(() => {
     try {
@@ -43,7 +47,14 @@ export function useExperienceDraft(options: readonly Option[]) {
           console.warn(
             "[experience-draft] Retired activity identifiers were removed.",
           );
-        setIds([...new Set<string>(known)]);
+        const restored = [...new Set<string>(known)];
+        if (restored.length > MAX_TRIP_SELECTIONS) {
+          console.warn(
+            "[experience-draft] Restored selection exceeds the trip limit; choices preserved for removal.",
+          );
+          setDraftWarning("limit");
+        }
+        setIds(restored);
         setLake(draft.lake);
       }
     } catch (error) {
@@ -93,9 +104,27 @@ export function useExperienceDraft(options: readonly Option[]) {
             }),
           ),
         ];
-        return nextIds.some((id) => id.startsWith("boat:"))
+        const normalized = nextIds.some((id) => id.startsWith("boat:"))
           ? nextIds.filter((id) => id !== "activity:boat")
           : nextIds;
+        if (
+          normalized.length > MAX_TRIP_SELECTIONS &&
+          normalized.length >= current.length
+        ) {
+          console.warn(
+            "[experience-draft] Selection rejected: trip limit exceeded.",
+          );
+          setDraftWarning("limit");
+          return current;
+        }
+        setDraftWarning((warning) =>
+          normalized.length > MAX_TRIP_SELECTIONS
+            ? "limit"
+            : warning === "limit"
+              ? null
+              : warning,
+        );
+        return normalized;
       });
     },
     [options],

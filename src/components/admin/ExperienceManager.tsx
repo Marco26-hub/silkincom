@@ -2755,7 +2755,11 @@ function QuoteEditor({
             priceEntered: row.price_cents !== null && quantity !== undefined,
           };
         });
-        if (requested.length) setItems((current) => current.some(keepQuoteRow) ? current : requested.slice(0, 30));
+        if (requested.length > 30) {
+          console.warn("[experience-admin] Quote selection exceeds 30 rows; all requests remain visible for review.");
+          setOptionsError("Il viaggio contiene più di 30 voci tra servizi e tappe. Sono tutte visibili: divida la proposta in più preventivi prima di salvare.");
+        }
+        if (requested.length) setItems((current) => current.some(keepQuoteRow) ? current : requested);
       })
       .catch((cause) => {
         if (!controller.signal.aborted) {
@@ -2764,7 +2768,7 @@ function QuoteEditor({
             const requested = [
               ...supplierRequestServices(trip.payload.ids).map(({ title }) => title),
               ...(trip.payload.details?.stops ?? []).map((stop) => stop.trim()).filter(Boolean),
-            ].slice(0, 30).map(quoteItem);
+            ].map(quoteItem);
             if (requested.length)
               setItems((current) => current.some(keepQuoteRow) ? current : requested);
           }
@@ -2832,6 +2836,10 @@ function QuoteEditor({
   }
   async function save(publish: boolean) {
     setError("");
+    if (items.length > 30) {
+      setError("Ogni preventivo può contenere fino a 30 voci. Divida i servizi in più preventivi prima di salvare.");
+      return;
+    }
     if (items.some((item) => !item.priceEntered)) {
       setError(
         "Inserisca il prezzo cliente per ogni servizio. Indichi 0 solo se il servizio è offerto.",

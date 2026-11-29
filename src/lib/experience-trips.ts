@@ -6,6 +6,8 @@ import {
 } from "@/data/experience-content";
 
 export const EXPERIENCE_DRAFT_KEY = "silkincom.experience.selection.v1";
+// Keep public validation aligned with the persisted trip constraint (migration 057).
+export const MAX_TRIP_SELECTIONS = 30;
 export function isExperiencePhone(value: string) {
   const digits = value.replace(/\D/g, "");
   return (
@@ -41,7 +43,9 @@ const tripDetailsSchema = z
   .superRefine((details, context) => {
     const validDate = (value: string) =>
       !value ||
-      (/^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)));
+      (/^\d{4}-\d{2}-\d{2}$/.test(value) &&
+        !Number.isNaN(Date.parse(value)) &&
+        new Date(value).toISOString().slice(0, 10) === value);
     if (
       !validDate(details.arrival) ||
       !validDate(details.departure) ||
@@ -69,7 +73,7 @@ export const tripPayloadSchema = z
     version: z.literal(1),
     ids: z
       .array(z.string().refine((id) => tripSelectionIds.includes(id)))
-      .max(tripSelectionIds.length),
+      .max(MAX_TRIP_SELECTIONS),
     lake: z.enum(tripDestinations),
     details: tripDetailsSchema.optional(),
   })

@@ -74,4 +74,16 @@ await assert.rejects(db.query("update experience_suppliers set booking_mode='ins
 await assert.rejects(db.query("update experience_suppliers set booking_calendar_url='javascript:alert(1)' where id=$1",[supplierId]));checks++;
 await role('anon');await assert.rejects(db.query('select booking_mode,booking_calendar_url from experience_suppliers'));checks++;
 await role('authenticated',owner);await assert.rejects(db.query('select * from experience_suppliers'));checks++;
+await db.exec('reset role');
+const restoreSql = fs.readFileSync('docs/experience/restore-supplier-compatibility.sql','utf8');
+const supplierRows = (await db.query('select id,name,lake from experience_suppliers order by id')).rows;
+await assert.rejects(db.exec(restoreSql), /Calendar preferences contain data/); checks++;
+await db.exec('rollback');
+assert.equal((await db.query('select booking_mode from experience_suppliers where id=$1',[supplierId])).rows[0].booking_mode,'calendar'); checks++;
+await db.query("update experience_suppliers set booking_mode='request', booking_calendar_url=''");
+await db.exec(restoreSql);
+assert.equal((await db.query("select count(*)::int as count from information_schema.columns where table_name='experience_suppliers' and column_name in ('booking_mode','booking_calendar_url')")).rows[0].count,0); checks++;
+assert.deepEqual((await db.query('select id,name,lake from experience_suppliers order by id')).rows,supplierRows); checks++;
+await db.exec(fs.readFileSync('supabase/migrations/062_experience_supplier_booking_mode.sql','utf8'));
+assert.equal((await db.query('select booking_mode from experience_suppliers where id=$1',[supplierId])).rows[0].booking_mode,'request'); checks++;
 await db.close();console.log(`Experience admin: ${checks} isolated permissions, pricing and concurrency checks passed.`);
