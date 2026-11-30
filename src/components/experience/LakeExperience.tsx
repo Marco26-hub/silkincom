@@ -633,8 +633,8 @@ export function LakeExperience({
         loading="lazy"
         alt={item.title}
         sizes={item.id === "boat"
-          ? "(max-width: 700px) calc(100vw - 64px), (max-width: 1100px) 34vw, 30vw"
-          : "(max-width: 600px) calc(100vw - 64px), (max-width: 1100px) 30vw, 20vw"}
+          ? "(max-width: 700px) calc(100vw - 64px), (max-width: 1100px) 44vw, 44vw"
+          : "(max-width: 600px) calc(100vw - 64px), (max-width: 1100px) 44vw, 44vw"}
         className={styles.cardPhoto}
       />
     );
