@@ -162,7 +162,7 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t('newsletter.placeholder')}
                 disabled={nlState === 'loading' || nlState === 'success'}
-                className="flex-1 bg-transparent py-3 text-sm placeholder:text-warm-white/35 focus:outline-none disabled:opacity-60"
+                className="min-w-0 flex-1 bg-transparent py-3 text-sm placeholder:text-warm-white/35 focus:outline-none disabled:opacity-60"
               />
               <button
                 type="submit"
