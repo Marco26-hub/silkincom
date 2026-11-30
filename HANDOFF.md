@@ -1,5 +1,8 @@
 # SILKinCOM — Handoff per nuova sessione
 
+**RISOLTO · 30 novembre 2026:** ripristino SQL eseguito in produzione. Risultato `calendar_columns=0`. Readback REST: 4 fornitori preservati, colonne calendario assenti, tutte le righe compatibili con `supplierSchema` di `origin/main`. Le precedenti note sul blocco Chrome/database descrivono lo storico e sono superate. Migration 062 da riapplicare solo dopo il rilascio del codice compatibile. Nessun push/deploy eseguito.
+
+
 ## Experience · aggiornamento 30 novembre 2026
 
 - **Debug 30 novembre:** nuova Tattoo Experience sul Maggiore in sette lingue, foto illustrativa AI dichiarata, solo maggiorenni e su conferma dello studio. COR MEUM registrato in produzione come `prospect`, con servizio interno `custom`, titolo corrispondente al `rateTitle` della card; costo/prezzo nulli e recapiti vuoti, nessun accordo inventato. Importazione idempotente: `scripts/experience/import-tattoo-supplier.cjs`.
