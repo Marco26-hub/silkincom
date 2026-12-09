@@ -153,6 +153,9 @@ function collectionsOf(category: string): string[] {
 export type ProductMeta = { category: string; collections: string[]; material: Material; group?: ProductGroup };
 
 export function buildProductMeta(slug: string): ProductMeta {
+  if (/^menaggio-berretto-cashmere-(grigio|beige|marrone)$/.test(slug)) {
+    return { category: 'menaggio', collections: ['inverno'], material: 'cashmere', group: 'accessori' };
+  }
   const winter = getWinterProduct(slug);
   if (winter) return { category: winter.key, collections: ['inverno'], material: winter.material as Material, group: winter.group as ProductGroup };
   const category = categoryOf(slug);

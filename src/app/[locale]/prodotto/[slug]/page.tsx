@@ -10,6 +10,7 @@ import { localizedAlternates } from '@/i18n/routing';
 import { PRODUCT_CAT_TO_SEO, getSeoCategory, pickLocale } from '@/data/seo-categories';
 import { ProductCard } from '@/components/product/ProductCard';
 import { ProductPurchaseSection } from '@/components/product/ProductPurchaseSection';
+import { MenaggioColorSelector } from '@/components/product/MenaggioColorSelector';
 import { getProductReviewMarkup } from '@/components/schemas/ReviewSchema';
 import { ProductReviews } from '@/components/product/ProductReviews';
 import { ArtisanAttribution } from '@/components/product/ArtisanAttribution';
@@ -156,7 +157,20 @@ export default async function ProdottoPage({ params, searchParams }: { params: P
   const winter = getWinterProduct(p.slug);
   const colorLabel = !winter && color ? titleCase(color) : '';
   const altDescriptor = winter ? p.name : [p.name, color, materialLabel].filter(Boolean).join(' ');
-  const related = (await getProducts(locale)).filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
+  const catalog = await getProducts(locale);
+  const isMenaggio = /^menaggio-berretto-cashmere-(grigio|beige|marrone)$/.test(p.slug);
+  const otherColors = isMenaggio ? catalog.filter((x) =>
+    /^menaggio-berretto-cashmere-(grigio|beige|marrone)$/.test(x.slug)
+    && x.slug !== p.slug && (x.available ?? 0) > 0
+    && (x.variants.length === 0 || x.variants.some((v) => v.available > 0))
+  ) : [];
+  const related = isMenaggio ? [] : catalog.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
+  const colorSectionCopy = {
+    it: ['Menaggio', 'Scopri gli altri colori'], en: ['Menaggio', 'Explore the other colours'],
+    es: ['Menaggio', 'Descubre los otros colores'], fr: ['Menaggio', 'Découvrez les autres coloris'],
+    de: ['Menaggio', 'Weitere Farben entdecken'], pt: ['Menaggio', 'Descubra as outras cores'],
+    nl: ['Menaggio', 'Ontdek de andere kleuren'],
+  }[normLocale(locale)];
   const seoCatSlug = PRODUCT_CAT_TO_SEO[p.category];
   const seoCat = seoCatSlug ? getSeoCategory(seoCatSlug) : undefined;
 
@@ -382,6 +396,10 @@ export default async function ProdottoPage({ params, searchParams }: { params: P
                 {p.descriptionShort?.trim() || shortComposition(p.description)}
               </p>
 
+              {isMenaggio && (
+                <MenaggioColorSelector products={catalog} selected={p.slug} locale={locale} />
+              )}
+
               {/* Artisan attribution (renders only if mapped) */}
               <ArtisanAttribution productSlug={p.slug} />
 
@@ -511,6 +529,21 @@ export default async function ProdottoPage({ params, searchParams }: { params: P
           <ProductReviews productSlug={p.slug} isAuthenticated={isAuthenticated} originConfirmed={!winter || Boolean(p.origin)} />
         </div>
       </section>
+
+      {otherColors.length > 0 && (
+        <section className="bg-[#f2ede4] py-20 md:py-28">
+          <div className="mx-auto max-w-[1100px] px-6 lg:px-10">
+            <div className="mb-12 text-center">
+              <span className="mb-4 block text-[10px] uppercase tracking-[0.4em] text-gold-primary">{colorSectionCopy[0]}</span>
+              <h2 className="font-display text-3xl font-light md:text-5xl">{colorSectionCopy[1]}</h2>
+              <span className="mx-auto mt-6 block h-px w-12 bg-gold-primary" />
+            </div>
+            <div className="mx-auto grid max-w-[780px] grid-cols-2 gap-4 md:gap-10">
+              {otherColors.map((product) => <ProductCard key={product.slug} product={product} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related */}
       {related.length > 0 && (
